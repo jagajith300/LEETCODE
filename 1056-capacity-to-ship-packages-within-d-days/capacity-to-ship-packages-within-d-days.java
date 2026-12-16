@@ -18,17 +18,15 @@ class Solution {
             low=Math.max(low,i);
             high+=i;
         }
-        int answer=Integer.MAX_VALUE;
         while(low<=high){
             int mid=low+(high-low)/2;//mid is capacity
             int calc_days=check(weights,mid);
             if(calc_days<=days){
-                answer=Math.min(answer,mid);
                 high=mid-1;
             }else{
                 low=mid+1;
             }
         }
-        return answer;
+        return low;
     }
 }
